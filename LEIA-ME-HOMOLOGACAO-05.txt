@@ -1,0 +1,93 @@
+GESTOR PRO IA 2027 — V2.0 HOMOLOGAÇÃO 05
+24/12/2026 | Continuidade da Homologação 03 (base operacional V1.76, referência V1.45 pré-fiscal)
+
+OBJETIVO
+Preservar o aplicativo que já funciona, sem recolocar emissão fiscal. Esta versão
+é para homologação, NÃO é substituição direta da instalação oficial.
+
+MELHORIAS
+1. Fechamento de caixa sem escolha de período: ao abrir, mostra saldo real
+   registrado no momento. Primeiro fechamento computa todas as movimentações
+   quitadas; seguintes usam o histórico salvo e as novas movimentações.
+   Data/hora são registradas automaticamente. As contas pendentes continuam
+   abertas. A descrição e o valor das novas saídas são livres e começam vazios.
+   Nenhuma categoria pessoal, funcionário ou outra despesa é pré-selecionada.
+   Novas saídas são tratadas como retiradas de caixa não classificadas para
+   preservar a distinção de gastos operacionais. Para um gasto classificado,
+   lance-o no Financeiro antes de fechar e não o repita no fechamento.
+   O saldo após fechamento é recalculado no ato e o histórico não é reescrito.
+   Mostra a quantidade de contas pagas desde o último fechamento, os valores
+   a pagar, vencidos e a receber, com resumo detalhado recolhível.
+2. A janela de fechamento ocupa a largura disponível no celular. A ação
+   Adicionar fica no canto, e o botão Remover é apenas para rascunhos da tela.
+   Após confirmar, o formulário fecha e a mensagem Salvo aparece.
+3. Início: Fornecedores entra no lugar de Movimentações (que permanece no
+   Financeiro). Desenhos continua como galeria dos desenhos já anexados às
+   OS e aos orçamentos; o cadastro de fornecedores reutiliza os controles
+   existentes, inclusive as permissões.
+4. Relatórios: seções independentes e linhas de descrição/valor. Datas e
+   valores monetários não são divididos em várias colunas estreitas.
+   Listas de OS concluídas, pagamentos/recebimentos e pendências trazem
+   os respectivos campos; contagens continuam números e os valores em R$.
+   PDF A4 e CSV originais mantidos. Saldos ocultos são mascarados na tela.
+5. Cobranças: script de agrupamento e CSS específico recuperados da própria
+   V1.76, sem achatamento. Dados de teste fictícios e comunicações de
+   WhatsApp/e-mail simuladas. Layout real no Android ainda não conferido.
+6. Contas a pagar: descrição, fornecedor, vínculo com OS, vencimento e valor
+   aparecem no cartão; a busca considera esses dados. Sem vencimento é
+   distinguido de vencida. Filtros e baixa/estorno permanecem.
+7. Mantidas projeção de caixa sem duplicar orçamento aprovado > OS > cobrança,
+   proteção de histórico financeiro, estorno/cancelamento, possibilidade de
+   alterar gastos provisórios não pagos antes de cobrança, bloqueio de
+   exclusão de OS/orçamento vinculados, controle de anexos e sincronização
+   com paginação, fila e tratamento de conflitos da HML 03. Proteção
+   conservadora de gastos já pagos, parcelados ou cobrados mantida.
+8. Sem chamadas às seis funções de emissão fiscal descontinuadas. O módulo
+   fiscal do banco foi arquivado/removido em operação anterior. As seis Edge
+   Functions tiveram a lógica de emissão substituída por resposta de
+   descontinuação; seus nomes ainda existem na listagem do projeto.
+
+COMO TESTAR
+- No celular, abra o HTML diretamente: selecione "Testar com dados fictícios".
+- Para GitHub, extraia o ZIP e publique os seis arquivos web (index.html, sw.js,
+  manifest.webmanifest, icon-192.png, icon-512.png e ia-voz-192.png) na raiz
+  de um repositório SEPARADO, por exemplo gestor-pro-2-hml. Se ele já existe,
+  substitua apenas os arquivos desse repositório de teste. Não publique no
+  aplicativo oficial antigo. Ative GitHub Pages (branch principal, pasta raiz).
+  O cache da HML 05 foi atualizado e o namespace HML 03 foi mantido para
+  reaproveitar os dados locais de homologação no mesmo endereço.
+- Teste fictício: saldo inicial R$ 8.500,00. Acrescente descrição "Pagamento
+  funcionário" R$ 2.500 e "Retirada para casa" R$ 1.500. Saldo final R$ 4.500.
+  Confirme, confira o aviso Salvo e abra o histórico. Teste reabrir o fechamento.
+- Teste Fornecedores, relatórios, lista de OS/orçamentos, contas a pagar,
+  cobrança e projeção. Não use valores reais no ambiente fictício.
+- Em HTTPS no endereço separado, "Entrar com minha conta Supabase" abre o
+  login original em SOMENTE CONSULTA. A confirmação de fechamento conectado
+  permanece bloqueada (somente prévia) até validação transacional compartilhada.
+  Não habilite gravação real antes de validar e fazer backup. A opção de
+  liberar gravações permanece disponível somente sob aviso e não persiste ao
+  recarregar. Os contatos avançados dos fornecedores dependem da coluna
+  opcional dados_contato, não instalada pela HML 05.
+- Nenhum registro real foi alterado ao construir esta versão. Nenhum dado
+  real nem certificado/secreto fiscal foi incluído nos arquivos.
+
+VALIDAÇÃO
+Node.js: financeiro.cjs, sincronizacao.cjs, modos.cjs, homologacao04.cjs, homologacao05.cjs.
+Os testes incluem cálculos, projeção, proteção de vínculos, fila e conflitos,
+isolamento, novo fechamento sem período e histórico, renderização de relatórios
+e atalho Fornecedores. Todos os 88 scripts inline e sw.js passam na verificação
+de sintaxe. A tentativa de abrir o Chromium no executor falhou porque o binário
+do navegador não está presente. Layout visual Android, login real e
+sincronização com o Supabase ainda precisam ser testados em homologação.
+
+NOVIDADES HML 05
+- Fechamento fictício: histórico e novas saídas gravados juntos no servidor
+  local simulado. Testados recusa de saldo divergente, falha sem gravação
+  parcial, repetição idempotente e histórico. Não é transação Supabase e
+  não oferece garantia de concorrência entre abas/aparelhos.
+- Proteção de gasto provisório e orçamento com vínculo direto; API simulada
+  rejeita exclusão financeira ou alteração de valores já fechados.
+- Painel de cobranças: código de agrupamento idêntico à V1.76 e 57 linhas
+  CSS específicas idênticas; testada a estrutura em DOM simulado.
+- As demais pendências constam no Checklist Mestre; não foram declaradas
+  aprovadas. A confirmação de fechamento real depende de validação futura.
