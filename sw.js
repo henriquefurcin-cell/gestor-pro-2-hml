@@ -1,4 +1,4 @@
-const CACHE = 'gestor-pro2-hml03-v211-1:'+self.registration.scope;
+const CACHE = 'gestor-pro2-hml03-v212-1:'+self.registration.scope;
 const ASSETS = ['./icon-192.png','./icon-512.png','./manifest.webmanifest','./ia-voz-192.png'];
 // Only static public app assets are cached. Never cache API, private records or recovery URLs.
 const SHELL = new URL('./index.html',self.registration.scope).href;
