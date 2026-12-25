@@ -1,7 +1,7 @@
 {
   "name": "Gestor Pro 2.0 — Homologação",
   "short_name": "Gestor Pro HML",
-  "description": "Ambiente de teste separado, com consulta à conta original opcional",
+  "description": "Ambiente de teste separado, com consulta à conta original e gravações protegidas opcionais",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
